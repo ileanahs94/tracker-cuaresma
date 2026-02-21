@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Tracker Cuaresma 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green-dark: #1a3c2e;
+    --green: #2D6A4F;
+    --green-mid: #40916C;
+    --green-light: #74C69D;
+    --mint: #B7E4C7;
+    --cream: #FDFBF5;
+    --warm: #F8F0E0;
+    --orange: #E07A5F;
+    --gold: #C9A84C;
+    --text: #1a1a1a;
+    --muted: #7a7a7a;
+    --card: #ffffff;
+    --shadow: 0 4px 24px rgba(26,60,46,0.10);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+  body {
+    background: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    padding: 0;
+    overflow-x: hidden;
+  }
+
+  /* HEADER */
+  .header {
+    background: var(--green-dark);
+    padding: 28px 20px 22px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 160px; height: 160px;
+    border-radius: 50%;
+    background: rgba(116,198,157,0.12);
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: -50px; left: -30px;
+    width: 120px; height: 120px;
+    border-radius: 50%;
+    background: rgba(201,168,76,0.10);
+  }
+  .header-tag {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--green-dark);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-bottom: 10px;
+  }
+  .header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    color: #ffffff;
+    line-height: 1.2;
+    margin-bottom: 6px;
+  }
+  .header h1 span { color: var(--green-light); }
+  .header p {
+    color: rgba(255,255,255,0.55);
+    font-size: 12px;
+    letter-spacing: 0.5px;
+  }
+
+  /* STATS */
+  .stats-bar {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 0;
+    background: var(--green);
+    padding: 0;
+  }
+  .stat {
+    text-align: center;
+    padding: 14px 8px;
+    border-right: 1px solid rgba(255,255,255,0.15);
+  }
+  .stat:last-child { border-right: none; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    color: #fff;
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 9px;
+    color: rgba(255,255,255,0.6);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 3px;
+  }
+
+  /* PROGRESS BAR */
+  .progress-wrap {
+    background: var(--warm);
+    padding: 16px 20px 12px;
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+  }
+  .progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 8px;
+    font-weight: 500;
+  }
+  .progress-bar-bg {
+    background: #e0e0d4;
+    border-radius: 100px;
+    height: 8px;
+    overflow: hidden;
+  }
+  .progress-bar-fill {
+    background: linear-gradient(90deg, var(--green), var(--green-light));
+    height: 100%;
+    border-radius: 100px;
+    transition: width 0.6s cubic-bezier(.4,0,.2,1);
+  }
+
+  /* LEGEND */
+  .legend {
+    display: flex;
+    gap: 16px;
+    padding: 10px 20px;
+    background: var(--warm);
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+    flex-wrap: wrap;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    color: var(--muted);
+    font-weight: 500;
+  }
+  .legend-dot {
+    width: 20px; height: 20px;
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10px;
+  }
+
+  /* GRID CONTAINER */
+  .grid-container {
+    padding: 16px 16px 100px;
+  }
+
+  /* WEEK */
+  .week-label {
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--muted);
+    margin: 18px 0 8px 2px;
+  }
+  .week-row {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 6px;
+    margin-bottom: 4px;
+  }
+
+  /* DAY CARD */
+  .day-card {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 8px 4px 6px;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.07);
+    min-height: 76px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    user-select: none;
+    -webkit-user-select: none;
+    border: 2px solid transparent;
+  }
+  .day-card:active { transform: scale(0.95); }
+
+  .day-name {
+    font-size: 9px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--muted);
+  }
+  .day-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    color: var(--text);
+    line-height: 1;
+  }
+  .day-count {
+    font-size: 9px;
+    color: var(--muted);
+    font-weight: 500;
+  }
+
+  /* HABIT DOTS */
+  .habit-dots {
+    display: flex;
+    gap: 3px;
+    justify-content: center;
+    margin-top: 2px;
+  }
+  .h-dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: #e0e0d4;
+    transition: background 0.2s;
+  }
+
+  /* STATES */
+  .day-card.complete {
+    background: var(--green);
+    border-color: var(--green-mid);
+  }
+  .day-card.complete .day-name,
+  .day-card.complete .day-num,
+  .day-card.complete .day-count { color: rgba(255,255,255,0.9); }
+  .day-card.complete .h-dot { background: rgba(255,255,255,0.3); }
+  .day-card.complete .h-dot.done { background: rgba(255,255,255,0.95); }
+
+  .day-card.partial {
+    background: var(--mint);
+    border-color: var(--green-light);
+  }
+  .day-card.partial .day-name,
+  .day-card.partial .day-num,
+  .day-card.partial .day-count { color: var(--green-dark); }
+  .day-card.partial .h-dot.done { background: var(--green); }
+
+  .day-card.today {
+    border-color: var(--gold) !important;
+    box-shadow: 0 0 0 2px var(--gold), 0 4px 16px rgba(201,168,76,0.2);
+  }
+  .today-badge {
+    position: absolute;
+    top: -7px;
+    background: var(--gold);
+    color: var(--green-dark);
+    font-size: 8px;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 10px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+
+  .day-card.future {
+    background: #f5f5ee;
+    opacity: 0.6;
+    cursor: default;
+  }
+  .day-card.future .day-num { color: #aaa; }
+
+  .day-card.empty { background: transparent; box-shadow: none; cursor: default; border: none; }
+
+  /* CHECK MARK */
+  .checkmark {
+    font-size: 18px;
+    line-height: 1;
+  }
+
+  /* MODAL / BOTTOM SHEET */
+  .overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(10,20,15,0.5);
+    z-index: 100;
+    backdrop-filter: blur(3px);
+  }
+  .overlay.active { display: flex; align-items: flex-end; }
+
+  .bottom-sheet {
+    background: var(--card);
+    width: 100%;
+    border-radius: 24px 24px 0 0;
+    padding: 20px 24px 40px;
+    animation: slideUp 0.3s cubic-bezier(.4,0,.2,1);
+  }
+  @keyframes slideUp {
+    from { transform: translateY(100%); }
+    to { transform: translateY(0); }
+  }
+  .sheet-handle {
+    width: 36px; height: 4px;
+    background: #ddd;
+    border-radius: 2px;
+    margin: 0 auto 18px;
+  }
+  .sheet-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    color: var(--green-dark);
+    margin-bottom: 4px;
+  }
+  .sheet-subtitle {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 20px;
+  }
+
+  .habit-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 0;
+    border-bottom: 1px solid #f0f0e8;
+    cursor: pointer;
+  }
+  .habit-toggle:last-of-type { border-bottom: none; }
+  .habit-info { display: flex; align-items: center; gap: 12px; }
+  .habit-emoji { font-size: 22px; }
+  .habit-name { font-weight: 600; font-size: 15px; color: var(--text); }
+  .habit-sub { font-size: 11px; color: var(--muted); }
+
+  .toggle-btn {
+    width: 48px; height: 28px;
+    background: #e0e0d4;
+    border-radius: 14px;
+    position: relative;
+    transition: background 0.25s;
+    flex-shrink: 0;
+  }
+  .toggle-btn::after {
+    content: '';
+    position: absolute;
+    top: 3px; left: 3px;
+    width: 22px; height: 22px;
+    background: white;
+    border-radius: 50%;
+    transition: transform 0.25s;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+  }
+  .toggle-btn.on { background: var(--green); }
+  .toggle-btn.on::after { transform: translateX(20px); }
+
+  .sheet-close {
+    margin-top: 16px;
+    width: 100%;
+    padding: 14px;
+    background: var(--green);
+    color: white;
+    border: none;
+    border-radius: 14px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    letter-spacing: 0.3px;
+  }
+  .sheet-close:active { background: var(--green-mid); }
+
+  /* MOTIVATIONAL BANNER */
+  .motive-banner {
+    margin: 16px 16px 0;
+    background: linear-gradient(135deg, var(--green-dark), var(--green));
+    border-radius: 16px;
+    padding: 16px 18px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    box-shadow: var(--shadow);
+  }
+  .motive-icon { font-size: 28px; flex-shrink: 0; }
+  .motive-text { color: rgba(255,255,255,0.9); font-size: 13px; line-height: 1.5; }
+  .motive-text strong { color: white; display: block; font-size: 14px; margin-bottom: 2px; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-tag">✦ Cuaresma 2026</div>
+  <h1>Tu reto de <span>40 días</span></h1>
+  <p>18 febrero — 29 marzo 2026</p>
+</div>
+
+<div class="stats-bar">
+  <div class="stat">
+    <div class="stat-num" id="stat-done">0</div>
+    <div class="stat-label">Días ✓</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num" id="stat-streak">0</div>
+    <div class="stat-label">Racha 🔥</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num" id="stat-left">40</div>
+    <div class="stat-label">Restantes</div>
+  </div>
+</div>
+
+<div class="progress-wrap">
+  <div class="progress-label">
+    <span>Progreso total</span>
+    <span id="pct-label">0%</span>
+  </div>
+  <div class="progress-bar-bg">
+    <div class="progress-bar-fill" id="progress-fill" style="width:0%"></div>
+  </div>
+</div>
+
+<div class="legend">
+  <div class="legend-item">
+    <div class="legend-dot" style="background:var(--green)">✓</div>
+    <span>Dieta + ejercicio</span>
+  </div>
+  <div class="legend-item">
+    <div class="legend-dot" style="background:var(--mint)">~</div>
+    <span>Solo dieta</span>
+  </div>
+  <div class="legend-item">
+    <div class="legend-dot" style="background:#f5f5ee; border:1px solid #ddd"></div>
+    <span>Pendiente</span>
+  </div>
+</div>
+
+<div id="motive-banner" class="motive-banner" style="display:none">
+  <div class="motive-icon" id="motive-icon">🌱</div>
+  <div class="motive-text">
+    <strong id="motive-title">¡Vas bien!</strong>
+    <span id="motive-msg">Sigue así, cada día cuenta.</span>
+  </div>
+</div>
+
+<div class="grid-container" id="grid"></div>
+
+<!-- BOTTOM SHEET -->
+<div class="overlay" id="overlay" onclick="handleOverlayClick(event)">
+  <div class="bottom-sheet" id="sheet">
+    <div class="sheet-handle"></div>
+    <div class="sheet-title" id="sheet-title">Día 1</div>
+    <div class="sheet-subtitle" id="sheet-date">Miércoles 18 feb</div>
+
+    <div class="habit-toggle" onclick="toggleHabit('dieta')">
+      <div class="habit-info">
+        <div class="habit-emoji">🥗</div>
+        <div>
+          <div class="habit-name">Dieta completa</div>
+          <div class="habit-sub">Seguiste el plan al 100%</div>
+        </div>
+      </div>
+      <div class="toggle-btn" id="toggle-dieta"></div>
+    </div>
+
+    <div class="habit-toggle" onclick="toggleHabit('ejercicio')">
+      <div class="habit-info">
+        <div class="habit-emoji">🏃</div>
+        <div>
+          <div class="habit-name">Ejercicio</div>
+          <div class="habit-sub">Entrenaste hoy</div>
+        </div>
+      </div>
+      <div class="toggle-btn" id="toggle-ejercicio"></div>
+    </div>
+
+    <button class="sheet-close" onclick="closeSheet()">Guardar y cerrar</button>
+  </div>
+</div>
+
+<script>
+// ─── DATA ─────────────────────────────────────────────────────────────────────
+const START = new Date(2026, 1, 18); // Feb 18, 2026
+const TOTAL = 40;
+
+const DAYS_ES = ['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
+const MONTHS_ES = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+
+// Load from localStorage or init
+function loadData() {
+  try {
+    const raw = localStorage.getItem('cuaresma2026');
+    return raw ? JSON.parse(raw) : {};
+  } catch(e) { return {}; }
+}
+
+function saveData(data) {
+  try { localStorage.setItem('cuaresma2026', JSON.stringify(data)); } catch(e) {}
+}
+
+let data = loadData();
+let currentDayIdx = null;
+
+// ─── HELPERS ──────────────────────────────────────────────────────────────────
+function getDay(idx) {
+  const d = new Date(START);
+  d.setDate(d.getDate() + idx);
+  return d;
+}
+
+function getToday() {
+  const now = new Date();
+  return new Date(now.getFullYear(), now.getMonth(), now.getDate());
+}
+
+function getDayKey(idx) { return `day_${idx}`; }
+
+function getDayState(idx) {
+  const key = getDayKey(idx);
+  if (!data[key]) return { dieta: false, ejercicio: false };
+  return data[key];
+}
+
+// ─── RENDER ───────────────────────────────────────────────────────────────────
+function buildGrid() {
+  const grid = document.getElementById('grid');
+  grid.innerHTML = '';
+  const today = getToday();
+
+  // Group by week (Mon–Sun starting from first day)
+  const startDow = START.getDay(); // 0=Sun,3=Wed
+  // We'll render week by week
+  let weekDays = [];
+  let weekNum = 1;
+  let allWeeks = [];
+
+  // Fill leading empty slots
+  const lead = startDow === 0 ? 6 : startDow - 1; // Monday-based, but let's use Sun-based
+  // Actually use Sun-based for simplicity
+  const leadSlots = START.getDay(); // 0 for Sun, 3 for Wed
+
+  for (let s = 0; s < leadSlots; s++) weekDays.push(null);
+
+  for (let i = 0; i < TOTAL; i++) {
+    weekDays.push(i);
+    if (weekDays.length === 7) {
+      allWeeks.push({ num: weekNum++, days: weekDays });
+      weekDays = [];
+    }
+  }
+  if (weekDays.length > 0) {
+    while (weekDays.length < 7) weekDays.push(null);
+    allWeeks.push({ num: weekNum++, days: weekDays });
+  }
+
+  allWeeks.forEach((week) => {
+    const label = document.createElement('div');
+    label.className = 'week-label';
+    // Get first real day of week to show date range
+    const firstReal = week.days.find(d => d !== null);
+    const lastReal = [...week.days].reverse().find(d => d !== null);
+    if (firstReal !== null && lastReal !== null) {
+      const fd = getDay(firstReal);
+      const ld = getDay(lastReal);
+      label.textContent = `Semana ${week.num}  ·  ${fd.getDate()} ${MONTHS_ES[fd.getMonth()]} – ${ld.getDate()} ${MONTHS_ES[ld.getMonth()]}`;
+    }
+    grid.appendChild(label);
+
+    const row = document.createElement('div');
+    row.className = 'week-row';
+
+    // Day header row
+    const headerRow = document.createElement('div');
+    headerRow.className = 'week-row';
+    headerRow.style.marginBottom = '4px';
+    ['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'].forEach(d => {
+      const h = document.createElement('div');
+      h.style.cssText = 'text-align:center;font-size:9px;font-weight:600;color:#aaa;letter-spacing:.8px;text-transform:uppercase;';
+      h.textContent = d;
+      headerRow.appendChild(h);
+    });
+    grid.appendChild(headerRow);
+
+    week.days.forEach((dayIdx, slot) => {
+      const card = document.createElement('div');
+
+      if (dayIdx === null) {
+        card.className = 'day-card empty';
+        row.appendChild(card);
+        return;
+      }
+
+      const d = getDay(dayIdx);
+      const isToday = d.getTime() === today.getTime();
+      const isFuture = d > today;
+      const state = getDayState(dayIdx);
+      const hasDieta = state.dieta;
+      const hasEjercicio = state.ejercicio;
+      const isComplete = hasDieta && hasEjercicio;
+      const isPartial = hasDieta && !hasEjercicio;
+
+      card.className = 'day-card';
+      if (isComplete) card.classList.add('complete');
+      else if (isPartial) card.classList.add('partial');
+      else if (isFuture) card.classList.add('future');
+      if (isToday) card.classList.add('today');
+
+      if (isToday) {
+        const badge = document.createElement('div');
+        badge.className = 'today-badge';
+        badge.textContent = 'Hoy';
+        card.appendChild(badge);
+      }
+
+      const dayName = document.createElement('div');
+      dayName.className = 'day-name';
+      dayName.textContent = DAYS_ES[d.getDay()];
+
+      const dayNum = document.createElement('div');
+      dayNum.className = 'day-num';
+      if (isComplete) dayNum.textContent = '✓';
+      else dayNum.textContent = d.getDate();
+
+      const dayCount = document.createElement('div');
+      dayCount.className = 'day-count';
+      dayCount.textContent = `Día ${dayIdx + 1}`;
+
+      const dots = document.createElement('div');
+      dots.className = 'habit-dots';
+      ['dieta','ejercicio'].forEach(h => {
+        const dot = document.createElement('div');
+        dot.className = 'h-dot' + (state[h] ? ' done' : '');
+        dots.appendChild(dot);
+      });
+
+      card.appendChild(dayName);
+      card.appendChild(dayNum);
+      card.appendChild(dots);
+      card.appendChild(dayCount);
+
+      if (!isFuture) {
+        card.addEventListener('click', () => openSheet(dayIdx));
+      }
+
+      row.appendChild(card);
+    });
+
+    grid.appendChild(row);
+  });
+}
+
+function updateStats() {
+  let done = 0, streak = 0, currentStreak = 0;
+  const today = getToday();
+
+  for (let i = 0; i < TOTAL; i++) {
+    const state = getDayState(i);
+    if (state.dieta) done++;
+  }
+
+  // Calculate streak (consecutive days with dieta from today backwards)
+  for (let i = TOTAL - 1; i >= 0; i--) {
+    const d = getDay(i);
+    if (d > today) continue;
+    const state = getDayState(i);
+    if (state.dieta) {
+      currentStreak++;
+    } else if (d <= today) {
+      break;
+    }
+  }
+  streak = currentStreak;
+
+  const left = TOTAL - done;
+  const pct = Math.round((done / TOTAL) * 100);
+
+  document.getElementById('stat-done').textContent = done;
+  document.getElementById('stat-streak').textContent = streak;
+  document.getElementById('stat-left').textContent = left;
+  document.getElementById('pct-label').textContent = pct + '%';
+  document.getElementById('progress-fill').style.width = pct + '%';
+
+  // Motivational banner
+  const banner = document.getElementById('motive-banner');
+  const icon = document.getElementById('motive-icon');
+  const title = document.getElementById('motive-title');
+  const msg = document.getElementById('motive-msg');
+
+  if (done === 0) {
+    banner.style.display = 'none';
+  } else {
+    banner.style.display = 'flex';
+    if (streak >= 7) {
+      icon.textContent = '🔥';
+      title.textContent = `¡Racha de ${streak} días!`;
+      msg.textContent = 'Eres imparable. Sigue así y llegas a la meta.';
+    } else if (pct >= 75) {
+      icon.textContent = '🏆';
+      title.textContent = '¡Casi en la meta!';
+      msg.textContent = `${left} días más y lo lograste. Tú puedes.`;
+    } else if (pct >= 50) {
+      icon.textContent = '💪';
+      title.textContent = '¡Más de la mitad!';
+      msg.textContent = 'Ya pasaste la parte más difícil. Cada día es una victoria.';
+    } else if (pct >= 25) {
+      icon.textContent = '🌿';
+      title.textContent = '¡Buen ritmo!';
+      msg.textContent = `${done} días completados. Tu cuerpo ya está cambiando.`;
+    } else {
+      icon.textContent = '🌱';
+      title.textContent = '¡Comenzando fuerte!';
+      msg.textContent = 'Las primeras semanas son las más importantes. ¡Vas muy bien!';
+    }
+  }
+}
+
+// ─── SHEET ────────────────────────────────────────────────────────────────────
+function openSheet(dayIdx) {
+  currentDayIdx = dayIdx;
+  const d = getDay(dayIdx);
+  const state = getDayState(dayIdx);
+
+  document.getElementById('sheet-title').textContent = `Día ${dayIdx + 1} de 40`;
+  document.getElementById('sheet-date').textContent =
+    `${DAYS_ES[d.getDay()]} ${d.getDate()} de ${MONTHS_ES[d.getMonth()]} • ${d.getFullYear()}`;
+
+  document.getElementById('toggle-dieta').className = 'toggle-btn' + (state.dieta ? ' on' : '');
+  document.getElementById('toggle-ejercicio').className = 'toggle-btn' + (state.ejercicio ? ' on' : '');
+
+  document.getElementById('overlay').classList.add('active');
+}
+
+function closeSheet() {
+  document.getElementById('overlay').classList.remove('active');
+  currentDayIdx = null;
+  buildGrid();
+  updateStats();
+}
+
+function handleOverlayClick(e) {
+  if (e.target === document.getElementById('overlay')) closeSheet();
+}
+
+function toggleHabit(habit) {
+  if (currentDayIdx === null) return;
+  const key = getDayKey(currentDayIdx);
+  if (!data[key]) data[key] = { dieta: false, ejercicio: false };
+  data[key][habit] = !data[key][habit];
+  saveData(data);
+  document.getElementById(`toggle-${habit}`).className = 'toggle-btn' + (data[key][habit] ? ' on' : '');
+}
+
+// ─── INIT ──────────────────────────────────────────────────────────────────────
+buildGrid();
+updateStats();
+</script>
+</body>
+</html>
